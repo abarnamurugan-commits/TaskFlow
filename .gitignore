@@ -1,0 +1,12 @@
+backend/.venv/
+.venv/
+
+Python cache
+pycache/
+*.pyc
+Local database
+backend/*.db
+Environment variables
+.env
+Editor settings
+.vscode/
