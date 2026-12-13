@@ -495,3 +495,44 @@ updateUpcomingDeadlines();
 
 // Initial load
 loadTasks();
+
+
+// V8.0 - Dark/Light Theme Toggle
+
+function updateThemeButton() {
+
+    const themeButton = document.getElementById("themeToggle");
+
+    if (document.body.classList.contains("dark-theme")) {
+
+        themeButton.textContent = "☀️ Light Mode";
+        themeButton.setAttribute("aria-label", "Switch to light mode");
+
+    } else {
+
+        themeButton.textContent = "🌙 Dark Mode";
+        themeButton.setAttribute("aria-label", "Switch to dark mode");
+    }
+}
+
+function toggleTheme() {
+
+    document.body.classList.toggle("dark-theme");
+
+    const currentTheme = document.body.classList.contains("dark-theme")
+        ? "dark"
+        : "light";
+
+    localStorage.setItem("taskFlowTheme", currentTheme);
+
+    updateThemeButton();
+}
+
+// Restore saved theme when the page loads
+const savedTheme = localStorage.getItem("taskFlowTheme");
+
+if (savedTheme === "dark") {
+    document.body.classList.add("dark-theme");
+}
+
+updateThemeButton();

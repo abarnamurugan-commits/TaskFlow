@@ -11,19 +11,32 @@
 
     <div class="container">
 
-        <header>
-            <h1>TaskFlow</h1>
-            <p>Organize your work. Achieve your goals.</p>
-        </header>
+     <header>
+    <h1>TaskFlow</h1>
+    <p>Organize your work. Achieve your goals.</p>
 
+       <button
+           type="button"
+           id="themeToggle"
+           onclick="toggleTheme()"
+           aria-label="Switch to dark mode"
+        >
+         🌙 Dark Mode
+        </button>
+    </header>
+    <main>
         <!-- Add Task Section -->
-        <section class="task-input">
+        <div class="task-input">
 
             <input
                 type="text"
                 id="taskInput"
                 placeholder="Enter your task..."
             >
+
+            <label for="priorityInput" class="visually-hidden">
+                  Task priority
+            </label>
 
             <select id="priorityInput">
                 <option value="Medium">Medium Priority</option>
@@ -39,28 +52,28 @@
 
             <button onclick="addTask()">Add Task</button>
 
-        </section>
+        </div>
 
        
 <!-- Task Summary -->
 <section class="summary">
 
     <div class="card">
-        <h3 id="totalTasks">0</h3>
+        <h2 id="totalTasks">0</h2>
         <p>Total Tasks</p>
     </div>
 
     <div class="card">
-        <h3 id="pendingTasks">0</h3>
+        <h2 id="pendingTasks">0</h2>
         <p>Pending</p>
     </div>
 
     <div class="card">
-        <h3 id="completedTasks">0</h3>
+        <h2 id="completedTasks">0</h2>
         <p>Completed</p>
     </div>
     <div class="card">
-    <h3 id="upcomingDeadlines">0</h3>
+    <h2 id="upcomingDeadlines">0</h2>
     <p>Upcoming Deadlines</p>
     </div>
 
@@ -92,7 +105,7 @@
 
 
         <!-- Search and Filters -->
-        <section class="filters">
+       <div class="filters">
 
             <input
                 type="text"
@@ -136,7 +149,7 @@
                 Reset Filters
             </button>
 
-        </section>
+        </div>
 
        <!-- Edit Task Section -->
 <section id="editSection" class="edit-section" hidden>
@@ -186,6 +199,7 @@
     <h2>My Tasks</h2>
     <ul id="taskList"></ul>
 </section>
+    </main>
     </div>
 
     <script src="script.js"></script>

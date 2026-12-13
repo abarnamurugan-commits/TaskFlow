@@ -5,54 +5,82 @@
     box-sizing: border-box;
 }
 
+
+/* V8.0 - Main Dashboard Layout */
+
 body {
-    font-family: Arial, sans-serif;
-    background: #f3f6fc;
-    color: #222;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--page-bg);
+    color: var(--text-main);
     padding: 30px;
+    line-height: 1.55;
 }
 
 .container {
-    max-width: 850px;
-    margin: auto;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
 }
+/* V8.1 - Natural Header Design */
+
+/* V8.1 - Chocolate Truffle Header */
 
 header {
-    text-align: center;
-    margin-bottom: 30px;
+    text-align: left;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
 }
 
 header h1 {
-    color: #3157c8;
-    font-size: 36px;
+    color: var(--chocolate);
+    font-size: 34px;
+    font-weight: 750;
+    letter-spacing: -1px;
 }
 
 header p {
-    color: #666;
-    margin-top: 8px;
+    color: var(--text-muted);
+    margin-top: 5px;
+    font-size: 15px;
 }
-
 /* Task input section */
+
+/* V8.0 - Add Task Panel */
+
+/* V8.1 - Chocolate Truffle Task Input */
+
 .task-input {
     display: flex;
-    gap: 10px;
+    gap: 12px;
     margin-bottom: 25px;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(89, 55, 35, 0.05);
 }
 
 .task-input input,
 .task-input select {
-    padding: 14px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    font-size: 15px;
-    background: white;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 14px;
+    background: #FFFCF7;
+    color: var(--text-main);
+}
+
+.task-input input:focus,
+.task-input select:focus {
+    outline: 2px solid var(--caramel);
+    border-color: var(--caramel);
 }
 
 .task-input input {
     flex: 1;
     min-width: 0;
 }
-
 .task-input input[type="date"] {
     cursor: pointer;
     min-width: 145px;
@@ -62,44 +90,73 @@ header p {
     cursor: pointer;
 }
 
-/* General buttons */
+
+/* V8.1 - Button Styling */
+
+/* V8.1 - Chocolate Truffle Buttons */
+
 button {
-    background: #3157c8;
-    color: white;
+    background: var(--accent);
+    color: #ffffff;
     border: none;
     padding: 12px 20px;
-    border-radius: 8px;
+    border-radius: 7px;
     cursor: pointer;
-    transition: background 0.2s;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s ease;
 }
 
 button:hover {
-    background: #203f9e;
+    background: var(--accent-hover);
 }
 
-/* Summary cards */
+
+/* V8.0 - Modern Summary Cards */
+
 .summary {
-    display: flex;
-    gap: 15px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
     margin-bottom: 30px;
 }
 
 .card {
-    background: white;
-    padding: 22px;
+    background: #ffffff;
+    padding: 25px 22px;
+    text-align: left;
+    border: 1px solid #e8edf5;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(30, 41, 59, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* V8.1 - Chocolate Truffle Summary Cards */
+
+.card {
+    background: var(--surface);
+    padding: 24px;
     flex: 1;
     text-align: center;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px #00000010;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(89, 55, 35, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(89, 55, 35, 0.10);
 }
 
 .card h3 {
-    color: #3157c8;
+    color: var(--chocolate);
     font-size: 28px;
+    font-weight: 700;
 }
 
 .card p {
-    color: #666;
+    color: var(--text-muted);
     margin-top: 8px;
 }
 
@@ -107,26 +164,36 @@ h2 {
     margin-bottom: 15px;
 }
 
-/* Search and filter section */
+
+/* V8.0 - Search and Filters */
+
+/* V8.1 - Chocolate Truffle Filters */
+
 .filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 12px;
     margin-bottom: 25px;
-    padding: 15px;
-    background: white;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px #00000008;
+    padding: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
 }
 
 .filters input,
 .filters select {
     padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
     font-size: 14px;
-    background: white;
-    min-width: 0;
+    background: #FFFCF7;
+    color: var(--text-main);
+}
+
+.filters input:focus,
+.filters select:focus {
+    outline: 2px solid var(--caramel);
+    border-color: var(--caramel);
 }
 
 .filters input {
@@ -134,29 +201,42 @@ h2 {
 }
 
 .filters select {
-    flex: 1 1 130px;
+    flex: 1 1 150px;
     cursor: pointer;
 }
 
 .filters button {
-    flex: 1 1 130px;
+    flex: 1 1 150px;
 }
 
-/* Task list */
+
+
+/* V8.0 - Modern Task Cards */
+
 #taskList {
     list-style: none;
+    margin-top: 15px;
 }
 
+/* V8.1 - Chocolate Truffle Task Cards */
+
 #taskList li {
-    background: white;
-    padding: 16px;
-    margin-bottom: 12px;
-    border-radius: 8px;
+    background: var(--surface);
+    padding: 18px;
+    margin-bottom: 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    box-shadow: 0 2px 8px #00000008;
+    box-shadow: 0 2px 7px rgba(89, 55, 35, 0.05);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+#taskList li:hover {
+    border-color: var(--caramel);
+    transform: translateY(-2px);
 }
 
 .task-info {
@@ -170,73 +250,85 @@ h2 {
 
 .completed {
     text-decoration: line-through;
-    color: gray;
+    color: #94a3b8;
 }
 
 /* Priority badges */
+
+/* V8.1 - Chocolate Truffle Priority Badges */
+
 .priority {
     font-size: 12px;
-    font-weight: bold;
-    padding: 5px 10px;
+    font-weight: 700;
+    padding: 5px 11px;
     border-radius: 20px;
 }
 
 .priority.high {
-    background: #ffe1e1;
-    color: #c62828;
+    background: #F4DAD5;
+    color: #660F09;
 }
 
 .priority.medium {
-    background: #fff0d6;
-    color: #a65b00;
+    background: #F5E7C9;
+    color: #895129;
 }
 
 .priority.low {
-    background: #dcfce7;
-    color: #15803d;
+    background: #E8E9D5;
+    color: #58612B;
 }
 
-/* Due date badges */
+/* Due Date Badges */
+
 .due-date {
     font-size: 12px;
-    font-weight: bold;
-    padding: 5px 10px;
+    font-weight: 600;
+    padding: 5px 11px;
     border-radius: 20px;
-    background: #e3edff;
-    color: #3157c8;
+    background: #F0E2CE;
+    color: #895129;
 }
 
-/* Overdue tasks */
 .due-date.overdue {
-    background: #ffe1e1;
-    color: #c62828;
+    background: #F4DAD5;
+    color: #660F09;
 }
+/* Task action buttons */
 
-/* Delete button */
 .delete-btn {
-    background: #dc3545;
+    background: #8F2119;
 }
 
 .delete-btn:hover {
-    background: #b02a37;
+    background: #660F09;
+}
+.edit-btn {
+    background: var(--chocolate);
 }
 
+.edit-btn:hover {
+    background: #6F3E20;
+}
 /* Empty search results */
+
 .empty-message {
     text-align: center;
-    color: #777;
+    color: #64748b;
     padding: 25px !important;
     justify-content: center !important;
 }
 
-
 /* Edit task section */
+/* V8.1 - Chocolate Truffle Edit Panel */
+
 .edit-section {
-    background: white;
-    padding: 22px;
+    background: var(--surface);
+    padding: 24px;
     margin-bottom: 25px;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px #00000010;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(89, 55, 35, 0.06);
 }
 
 .edit-section[hidden] {
@@ -244,7 +336,8 @@ h2 {
 }
 
 .edit-section h2 {
-    color: #3157c8;
+    color: var(--chocolate);
+    margin-bottom: 18px;
 }
 
 .edit-section input,
@@ -252,9 +345,17 @@ h2 {
     width: 100%;
     padding: 13px;
     margin-bottom: 12px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    font-size: 15px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 14px;
+    background: #FFFCF7;
+    color: var(--text-main);
+}
+
+.edit-section input:focus,
+.edit-section select:focus {
+    outline: 2px solid var(--caramel);
+    border-color: var(--caramel);
 }
 
 .edit-buttons {
@@ -263,20 +364,19 @@ h2 {
 }
 
 .cancel-btn {
-    background: #6c757d;
+    background: #8A6E29;
 }
 
 .cancel-btn:hover {
-    background: #545b62;
+    background: #6D561F;
 }
-
 /* Edit button */
 .edit-btn {
-    background: #198754;
+    background: var(--chocolate);
 }
 
 .edit-btn:hover {
-    background: #146c43;
+    background: #6F3E20;
 }
 
 /* Mobile responsive */
@@ -321,60 +421,348 @@ h2 {
 }
 
 
-/* V7.0 - Productivity Dashboard */
+
+/* V8.1 - Chocolate Truffle Productivity Dashboard */
 
 .progress-dashboard {
-    background: #ffffff;
+    background: var(--surface);
     padding: 25px;
-    margin-top: 25px;
+    margin-bottom: 25px;
+    border: 1px solid var(--border);
     border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 3px 10px rgba(89, 55, 35, 0.05);
 }
 
 .progress-dashboard h2 {
-    color: #263b63;
-    margin-bottom: 22px;
-    font-size: 21px;
+    color: var(--text-main);
+    margin-bottom: 18px;
 }
 
 .progress-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 12px;
-    color: #333333;
-    font-size: 15px;
+    margin-bottom: 10px;
+    color: var(--text-muted);
 }
 
-#completionPercentage {
-    color: #2563eb;
-    font-size: 20px;
-    font-weight: bold;
+.progress-header strong {
+    color: var(--chocolate);
 }
 
 .progress-track {
-    width: 100%;
-    height: 14px;
-    background: #e5eaf2;
+    background: #EDE3D6;
+    height: 10px;
     border-radius: 20px;
     overflow: hidden;
 }
 
 .progress-fill {
+    background: linear-gradient(
+        90deg,
+        var(--accent),
+        var(--chocolate),
+        var(--caramel),
+        var(--antique-gold)
+    );
     height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, #2563eb, #16a34a);
     border-radius: 20px;
-    transition: width 0.5s ease-in-out;
+    transition: width 0.4s ease;
 }
-
 #progressMessage {
-    margin-top: 14px;
-    color: #64748b;
+    color: var(--text-muted);
+    margin-top: 12px;
     font-size: 14px;
 }
-/* V7.0 - Upcoming Deadlines */
+
+/* V8.1 - Chocolate Truffle Deadline Counter */
 
 #upcomingDeadlines {
-    color: #d97706;
+    color: var(--caramel);
+    font-weight: 750;
+}
+
+body.dark-theme #upcomingDeadlines {
+    color: #D9A56C;
+}
+
+
+/* V8.0 - Responsive Dashboard */
+
+@media (max-width: 900px) {
+
+    body {
+        padding: 24px;
+    }
+
+    .container {
+        max-width: 100%;
+    }
+
+    .summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 16px;
+    }
+
+    header h1 {
+        font-size: 29px;
+    }
+
+    .summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .card {
+        padding: 18px 14px;
+    }
+
+    .card h3 {
+        font-size: 25px;
+    }
+
+    .task-input {
+        flex-direction: column;
+    }
+
+    .task-input input,
+    .task-input select,
+    .task-input button {
+        width: 100%;
+    }
+
+    .filters {
+        flex-direction: column;
+    }
+
+    .filters input,
+    .filters select,
+    .filters button {
+        width: 100%;
+        flex: auto;
+    }
+
+    .progress-dashboard {
+        padding: 20px;
+    }
+
+    #taskList li {
+        flex-wrap: wrap;
+    }
+
+    .task-info {
+        flex-basis: 100%;
+    }
+
+    .edit-buttons {
+        flex-direction: column;
+    }
+
+    .edit-buttons button {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .summary {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* V8.1 - Chocolate Truffle Dark Theme */
+
+body.dark-theme {
+    background: #211713;
+    color: #F2E5D5;
+}
+
+/* Header */
+body.dark-theme header {
+    border-color: #45332A;
+}
+
+body.dark-theme header h1 {
+    color: #D9A56C;
+}
+
+body.dark-theme header p {
+    color: #B9A493;
+}
+
+/* Main panels */
+body.dark-theme .card,
+body.dark-theme .task-input,
+body.dark-theme .progress-dashboard,
+body.dark-theme .filters,
+body.dark-theme .edit-section,
+body.dark-theme #taskList li {
+    background: #30221C;
+    border-color: #514034;
+    color: #F2E5D5;
+}
+
+/* Headings and dashboard */
+body.dark-theme .card h2,
+body.dark-theme .progress-dashboard h2,
+body.dark-theme .edit-section h2 {
+    color: #D9A56C;
+}
+
+body.dark-theme .card p,
+body.dark-theme .progress-header,
+body.dark-theme #progressMessage,
+body.dark-theme .task-info {
+    color: #D0BDAA;
+}
+
+/* Inputs */
+body.dark-theme input,
+body.dark-theme select {
+    background: #211713;
+    color: #F2E5D5;
+    border-color: #66503D;
+}
+
+body.dark-theme input::placeholder {
+    color: #A99583;
+}
+
+/* Progress bar */
+body.dark-theme .progress-track {
+    background: #514034;
+}
+
+/* Task status */
+body.dark-theme .completed {
+    color: #A99583;
+}
+
+body.dark-theme .empty-message {
+    color: #D0BDAA;
+}
+
+/* Buttons */
+body.dark-theme button {
+    color: #ffffff;
+}
+
+body.dark-theme .edit-btn {
+    background: #895129;
+}
+
+body.dark-theme .edit-btn:hover {
+    background: #AD7A32;
+}
+
+body.dark-theme .delete-btn {
+    background: #8F2119;
+}
+
+body.dark-theme .cancel-btn {
+    background: #8A6E29;
+}
+
+/* Priority badges */
+body.dark-theme .priority.high {
+    background: #660F09;
+    color: #FFD8D0;
+}
+
+body.dark-theme .priority.medium {
+    background: #66451F;
+    color: #FFE0A3;
+}
+
+body.dark-theme .priority.low {
+    background: #46502D;
+    color: #E1E8C5;
+}
+
+/* Due dates */
+body.dark-theme .due-date {
+    background: #66451F;
+    color: #FFE0A3;
+}
+
+body.dark-theme .due-date.overdue {
+    background: #660F09;
+    color: #FFD8D0;
+}
+/* V8.1 - Human-Centred Visual Identity */
+
+:root {
+    --page-bg: #F7F1E8;
+    --surface: #FFFCF7;
+
+    --text-main: #30221C;
+    --text-muted: #78675B;
+
+    --accent: #660F09;
+    --accent-hover: #4D0B07;
+
+    --chocolate: #895129;
+    --caramel: #AD7A32;
+    --antique-gold: #8A6E29;
+
+    --border: #E8DCCB;
+}
+/* V8.1 - Layout Width Adjustment */
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+body {
+    padding: 30px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 18px;
+    }
+}
+/* Accessibility - Visually hidden labels */
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+/* Accessibility - Text Contrast */
+
+#taskList li {
+    color: #30221C;
+}
+
+.completed {
+    color: #665044;
+}
+
+/* Dark theme contrast */
+
+body.dark-theme #taskList li {
+    color: #F2E5D5;
+}
+
+body.dark-theme .completed {
+    color: #D9C6B5;
 }
