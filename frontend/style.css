@@ -62,6 +62,7 @@ header p {
     cursor: pointer;
 }
 
+/* General buttons */
 button {
     background: #3157c8;
     color: white;
@@ -104,6 +105,41 @@ button:hover {
 
 h2 {
     margin-bottom: 15px;
+}
+
+/* Search and filter section */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+    padding: 15px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #00000008;
+}
+
+.filters input,
+.filters select {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    background: white;
+    min-width: 0;
+}
+
+.filters input {
+    flex: 1 1 100%;
+}
+
+.filters select {
+    flex: 1 1 130px;
+    cursor: pointer;
+}
+
+.filters button {
+    flex: 1 1 130px;
 }
 
 /* Task list */
@@ -185,6 +221,14 @@ h2 {
     background: #b02a37;
 }
 
+/* Empty search results */
+.empty-message {
+    text-align: center;
+    color: #777;
+    padding: 25px !important;
+    justify-content: center !important;
+}
+
 /* Mobile responsive */
 @media (max-width: 600px) {
 
@@ -204,6 +248,17 @@ h2 {
     .task-input select,
     .task-input button {
         width: 100%;
+    }
+
+    .filters {
+        flex-direction: column;
+    }
+
+    .filters input,
+    .filters select,
+    .filters button {
+        width: 100%;
+        flex: auto;
     }
 
     #taskList li {

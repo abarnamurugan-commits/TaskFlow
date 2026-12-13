@@ -61,6 +61,53 @@
 
         </section>
 
+        <!-- Search and Filters -->
+        <section class="filters">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search tasks..."
+                aria-label="Search tasks"
+                oninput="applyFilters()"
+            >
+
+            <select
+                id="priorityFilter"
+                onchange="applyFilters()"
+                aria-label="Filter by priority"
+            >
+                <option value="All">All Priorities</option>
+                <option value="High">High Priority</option>
+                <option value="Medium">Medium Priority</option>
+                <option value="Low">Low Priority</option>
+            </select>
+
+            <select
+                id="statusFilter"
+                onchange="applyFilters()"
+                aria-label="Filter by status"
+            >
+                <option value="All">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Completed">Completed</option>
+            </select>
+
+            <select
+                id="deadlineFilter"
+                onchange="applyFilters()"
+                aria-label="Filter by deadline"
+            >
+                <option value="All">All Deadlines</option>
+                <option value="Overdue">Overdue Only</option>
+            </select>
+
+            <button type="button" onclick="resetFilters()">
+                Reset Filters
+            </button>
+
+        </section>
+
         <!-- Task List -->
         <section>
             <h2>My Tasks</h2>

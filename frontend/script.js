@@ -1,6 +1,10 @@
 
 const API_URL = "http://127.0.0.1:8000";
 
+// Store all tasks retrieved from the backend
+let allTasks = [];
+
+
 // Load tasks from SQLite through FastAPI
 async function loadTasks() {
     try {
@@ -10,8 +14,9 @@ async function loadTasks() {
             throw new Error("Failed to load tasks");
         }
 
-        const tasks = await response.json();
-        displayTasks(tasks);
+        allTasks = await response.json();
+
+        applyFilters();
 
     } catch (error) {
         console.error(error);
@@ -131,6 +136,76 @@ function formatDate(dateString) {
 }
 
 
+// Apply search and filters
+function applyFilters() {
+
+    const searchInput = document.getElementById("searchInput");
+    const priorityFilter = document.getElementById("priorityFilter");
+    const statusFilter = document.getElementById("statusFilter");
+    const deadlineFilter = document.getElementById("deadlineFilter");
+
+    const searchText = searchInput.value.trim().toLowerCase();
+    const selectedPriority = priorityFilter.value;
+    const selectedStatus = statusFilter.value;
+    const selectedDeadline = deadlineFilter.value;
+
+    const today = [
+        new Date().getFullYear(),
+        String(new Date().getMonth() + 1).padStart(2, "0"),
+        String(new Date().getDate()).padStart(2, "0")
+    ].join("-");
+
+    const filteredTasks = allTasks.filter(task => {
+
+        // Search by task title
+        const matchesSearch =
+            task.title.toLowerCase().includes(searchText);
+
+        // Filter by priority
+        const matchesPriority =
+            selectedPriority === "All" ||
+            task.priority === selectedPriority;
+
+        // Filter by completion status
+        const matchesStatus =
+            selectedStatus === "All" ||
+            (selectedStatus === "Pending" && !task.completed) ||
+            (selectedStatus === "Completed" && task.completed);
+
+        // Filter overdue tasks
+        const isOverdue =
+            task.due_date &&
+            task.due_date < today &&
+            !task.completed;
+
+        const matchesDeadline =
+            selectedDeadline === "All" ||
+            (selectedDeadline === "Overdue" && isOverdue);
+
+        return (
+            matchesSearch &&
+            matchesPriority &&
+            matchesStatus &&
+            matchesDeadline
+        );
+    });
+
+    displayTasks(filteredTasks);
+}
+
+
+// Reset all filters
+function resetFilters() {
+
+    document.getElementById("searchInput").value = "";
+    document.getElementById("priorityFilter").value = "All";
+    document.getElementById("statusFilter").value = "All";
+    document.getElementById("deadlineFilter").value = "All";
+
+    applyFilters();
+}
+
+
 // Display tasks
 function displayTasks(tasks) {
 
@@ -138,12 +213,21 @@ function displayTasks(tasks) {
 
     taskList.innerHTML = "";
 
-    // Get today's local date in YYYY-MM-DD format
+    // Get today's local date
     const today = [
         new Date().getFullYear(),
         String(new Date().getMonth() + 1).padStart(2, "0"),
         String(new Date().getDate()).padStart(2, "0")
     ].join("-");
+
+    if (tasks.length === 0) {
+
+        const emptyMessage = document.createElement("li");
+        emptyMessage.textContent = "No matching tasks found.";
+        emptyMessage.classList.add("empty-message");
+
+        taskList.appendChild(emptyMessage);
+    }
 
     tasks.forEach(task => {
 
@@ -169,8 +253,9 @@ function displayTasks(tasks) {
             task.priority.toLowerCase()
         );
 
-        // Due date display
+        // Due date badge
         const dueDateBadge = document.createElement("span");
+
         dueDateBadge.textContent =
             task.due_date
                 ? `Due: ${formatDate(task.due_date)}`
@@ -214,22 +299,22 @@ function displayTasks(tasks) {
 
         deleteButton.onclick = () => deleteTask(task.id);
 
-        // Add elements to task
+        // Add elements
         li.append(taskInfo, completeButton, deleteButton);
 
         taskList.appendChild(li);
-
     });
 
-    // Update task counters
+
+    // Dashboard counts show ALL tasks
     document.getElementById("totalTasks").textContent =
-        tasks.length;
+        allTasks.length;
 
     document.getElementById("pendingTasks").textContent =
-        tasks.filter(task => !task.completed).length;
+        allTasks.filter(task => !task.completed).length;
 
     document.getElementById("completedTasks").textContent =
-        tasks.filter(task => task.completed).length;
+        allTasks.filter(task => task.completed).length;
 }
 
 
