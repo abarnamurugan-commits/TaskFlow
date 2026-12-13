@@ -229,6 +229,56 @@ h2 {
     justify-content: center !important;
 }
 
+
+/* Edit task section */
+.edit-section {
+    background: white;
+    padding: 22px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #00000010;
+}
+
+.edit-section[hidden] {
+    display: none;
+}
+
+.edit-section h2 {
+    color: #3157c8;
+}
+
+.edit-section input,
+.edit-section select {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.edit-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.cancel-btn {
+    background: #6c757d;
+}
+
+.cancel-btn:hover {
+    background: #545b62;
+}
+
+/* Edit button */
+.edit-btn {
+    background: #198754;
+}
+
+.edit-btn:hover {
+    background: #146c43;
+}
+
 /* Mobile responsive */
 @media (max-width: 600px) {
 
@@ -268,4 +318,63 @@ h2 {
     .task-info {
         flex-basis: 100%;
     }
+}
+
+
+/* V7.0 - Productivity Dashboard */
+
+.progress-dashboard {
+    background: #ffffff;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.progress-dashboard h2 {
+    color: #263b63;
+    margin-bottom: 22px;
+    font-size: 21px;
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    color: #333333;
+    font-size: 15px;
+}
+
+#completionPercentage {
+    color: #2563eb;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.progress-track {
+    width: 100%;
+    height: 14px;
+    background: #e5eaf2;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #2563eb, #16a34a);
+    border-radius: 20px;
+    transition: width 0.5s ease-in-out;
+}
+
+#progressMessage {
+    margin-top: 14px;
+    color: #64748b;
+    font-size: 14px;
+}
+/* V7.0 - Upcoming Deadlines */
+
+#upcomingDeadlines {
+    color: #d97706;
 }

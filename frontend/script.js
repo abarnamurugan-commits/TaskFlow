@@ -123,6 +123,90 @@ async function deleteTask(id) {
 }
 
 
+// Edit task
+function editTask(task) {
+
+    document.getElementById("editTaskId").value = task.id;
+    document.getElementById("editTaskTitle").value = task.title;
+    document.getElementById("editTaskPriority").value = task.priority;
+    document.getElementById("editTaskDueDate").value =
+        task.due_date || "";
+
+    const editSection = document.getElementById("editSection");
+
+    editSection.hidden = false;
+
+    editSection.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+
+
+// Save edited task
+async function saveTaskEdit() {
+
+    const id = document.getElementById("editTaskId").value;
+    const title = document.getElementById("editTaskTitle").value.trim();
+    const priority = document.getElementById("editTaskPriority").value;
+    const dueDate = document.getElementById("editTaskDueDate").value || null;
+
+    if (!title) {
+        alert("Please enter a task title!");
+        return;
+    }
+
+    // Find original task to preserve completion status
+    const originalTask = allTasks.find(
+        task => task.id === Number(id)
+    );
+
+    if (!originalTask) {
+        alert("Task not found!");
+        return;
+    }
+
+    try {
+
+        const response = await fetch(`${API_URL}/tasks/${id}`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                title: title,
+                completed: originalTask.completed,
+                priority: priority,
+                due_date: dueDate
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error("Could not update task");
+        }
+
+        cancelTaskEdit();
+
+        await loadTasks();
+
+    } catch (error) {
+        console.error(error);
+        alert("Unable to save task changes!");
+    }
+}
+
+
+// Cancel editing
+function cancelTaskEdit() {
+
+    document.getElementById("editSection").hidden = true;
+
+    document.getElementById("editTaskId").value = "";
+    document.getElementById("editTaskTitle").value = "";
+    document.getElementById("editTaskPriority").value = "Medium";
+    document.getElementById("editTaskDueDate").value = "";
+}
+
 // Format date for display
 function formatDate(dateString) {
 
@@ -135,6 +219,85 @@ function formatDate(dateString) {
     return `${day}-${month}-${year}`;
 }
 
+
+// V7.0 - Update productivity progress
+function updateProgress() {
+
+    const totalTasks = allTasks.length;
+
+    const completedTasks = allTasks.filter(
+        task => task.completed
+    ).length;
+
+    // Calculate completion percentage
+    const completionPercentage = totalTasks === 0
+        ? 0
+        : Math.round((completedTasks / totalTasks) * 100);
+
+    // Update percentage text
+    document.getElementById("completionPercentage").textContent =
+        `${completionPercentage}%`;
+
+    // Update progress bar
+    document.getElementById("progressBar").style.width =
+        `${completionPercentage}%`;
+
+    // Update progress message
+    const progressMessage =
+        document.getElementById("progressMessage");
+
+    if (totalTasks === 0) {
+
+        progressMessage.textContent =
+            "Start completing tasks to track your progress!";
+
+    } else if (completionPercentage === 100) {
+
+        progressMessage.textContent =
+            "Excellent! You have completed all your tasks!";
+
+    } else if (completionPercentage >= 75) {
+
+        progressMessage.textContent =
+            "Great progress! You're almost there!";
+
+    } else if (completionPercentage >= 50) {
+
+        progressMessage.textContent =
+            "Good work! Keep completing your tasks!";
+
+    } else {
+
+        progressMessage.textContent =
+            "Keep going! Every completed task counts!";
+    }
+}
+
+// V7.0 - Calculate upcoming deadlines
+function updateUpcomingDeadlines() {
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const nextSevenDays = new Date(today);
+    nextSevenDays.setDate(today.getDate() + 7);
+
+    const upcomingCount = allTasks.filter(task => {
+
+        // Ignore completed tasks and tasks without due dates
+        if (task.completed || !task.due_date) {
+            return false;
+        }
+
+        const dueDate = new Date(task.due_date + "T00:00:00");
+
+        return dueDate >= today && dueDate <= nextSevenDays;
+
+    }).length;
+
+    document.getElementById("upcomingDeadlines").textContent =
+        upcomingCount;
+}
 
 // Apply search and filters
 function applyFilters() {
@@ -290,7 +453,15 @@ function displayTasks(tasks) {
                 task.priority,
                 task.due_date
             );
+        // Edit button
+        const editButton = document.createElement("button");
 
+        editButton.textContent = "Edit";
+
+        editButton.onclick = () => editTask(task);
+
+         // Add edit button styling
+         editButton.classList.add("edit-btn");
         // Delete button
         const deleteButton = document.createElement("button");
 
@@ -300,7 +471,7 @@ function displayTasks(tasks) {
         deleteButton.onclick = () => deleteTask(task.id);
 
         // Add elements
-        li.append(taskInfo, completeButton, deleteButton);
+        li.append(taskInfo, editButton, completeButton, deleteButton);
 
         taskList.appendChild(li);
     });
@@ -315,8 +486,12 @@ function displayTasks(tasks) {
 
     document.getElementById("completedTasks").textContent =
         allTasks.filter(task => task.completed).length;
-}
 
+// V7.0 - Update productivity dashboard
+updateProgress();
+// V7.0 - Update upcoming deadlines
+updateUpcomingDeadlines();
+}
 
 // Initial load
 loadTasks();

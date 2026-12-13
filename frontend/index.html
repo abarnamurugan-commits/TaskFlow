@@ -41,25 +41,55 @@
 
         </section>
 
-        <!-- Task Summary -->
-        <section class="summary">
+       
+<!-- Task Summary -->
+<section class="summary">
 
-            <div class="card">
-                <h3 id="totalTasks">0</h3>
-                <p>Total Tasks</p>
-            </div>
+    <div class="card">
+        <h3 id="totalTasks">0</h3>
+        <p>Total Tasks</p>
+    </div>
 
-            <div class="card">
-                <h3 id="pendingTasks">0</h3>
-                <p>Pending</p>
-            </div>
+    <div class="card">
+        <h3 id="pendingTasks">0</h3>
+        <p>Pending</p>
+    </div>
 
-            <div class="card">
-                <h3 id="completedTasks">0</h3>
-                <p>Completed</p>
-            </div>
+    <div class="card">
+        <h3 id="completedTasks">0</h3>
+        <p>Completed</p>
+    </div>
+    <div class="card">
+    <h3 id="upcomingDeadlines">0</h3>
+    <p>Upcoming Deadlines</p>
+    </div>
 
-        </section>
+</section>
+
+<!-- Progress Dashboard -->
+<section class="progress-dashboard">
+
+    <h2>Productivity Overview</h2>
+
+    <div class="progress-header">
+        <span>Task Completion Progress</span>
+        <strong id="completionPercentage">0%</strong>
+    </div>
+
+    <div class="progress-track">
+        <div
+            class="progress-fill"
+            id="progressBar"
+            style="width: 0%;"
+        ></div>
+    </div>
+
+    <p id="progressMessage">
+        Start completing tasks to track your progress!
+    </p>
+
+</section>
+
 
         <!-- Search and Filters -->
         <section class="filters">
@@ -108,12 +138,54 @@
 
         </section>
 
-        <!-- Task List -->
-        <section>
-            <h2>My Tasks</h2>
-            <ul id="taskList"></ul>
-        </section>
+       <!-- Edit Task Section -->
+<section id="editSection" class="edit-section" hidden>
 
+    <h2>Edit Task</h2>
+
+    <input
+        type="hidden"
+        id="editTaskId"
+    >
+
+    <input
+        type="text"
+        id="editTaskTitle"
+        placeholder="Enter task title..."
+    >
+
+    <select id="editTaskPriority">
+        <option value="Medium">Medium Priority</option>
+        <option value="High">High Priority</option>
+        <option value="Low">Low Priority</option>
+    </select>
+
+    <input
+        type="date"
+        id="editTaskDueDate"
+    >
+
+    <div class="edit-buttons">
+        <button type="button" onclick="saveTaskEdit()">
+            Save Changes
+        </button>
+
+        <button
+            type="button"
+            class="cancel-btn"
+            onclick="cancelTaskEdit()"
+        >
+            Cancel
+        </button>
+    </div>
+
+</section>
+
+<!-- Task List -->
+<section>
+    <h2>My Tasks</h2>
+    <ul id="taskList"></ul>
+</section>
     </div>
 
     <script src="script.js"></script>
