@@ -32,18 +32,34 @@ header p {
     margin-top: 8px;
 }
 
+/* Task input section */
 .task-input {
     display: flex;
     gap: 10px;
     margin-bottom: 25px;
 }
 
-.task-input input {
-    flex: 1;
+.task-input input,
+.task-input select {
     padding: 14px;
     border: 1px solid #ccc;
     border-radius: 8px;
-    font-size: 16px;
+    font-size: 15px;
+    background: white;
+}
+
+.task-input input {
+    flex: 1;
+    min-width: 0;
+}
+
+.task-input input[type="date"] {
+    cursor: pointer;
+    min-width: 145px;
+}
+
+.task-input select {
+    cursor: pointer;
 }
 
 button {
@@ -53,12 +69,14 @@ button {
     padding: 12px 20px;
     border-radius: 8px;
     cursor: pointer;
+    transition: background 0.2s;
 }
 
 button:hover {
     background: #203f9e;
 }
 
+/* Summary cards */
 .summary {
     display: flex;
     gap: 15px;
@@ -88,6 +106,7 @@ h2 {
     margin-bottom: 15px;
 }
 
+/* Task list */
 #taskList {
     list-style: none;
 }
@@ -95,12 +114,22 @@ h2 {
 #taskList li {
     background: white;
     padding: 16px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
     border-radius: 8px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
+    box-shadow: 0 2px 8px #00000008;
+}
+
+.task-info {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-width: 0;
 }
 
 .completed {
@@ -108,16 +137,80 @@ h2 {
     color: gray;
 }
 
+/* Priority badges */
+.priority {
+    font-size: 12px;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 20px;
+}
+
+.priority.high {
+    background: #ffe1e1;
+    color: #c62828;
+}
+
+.priority.medium {
+    background: #fff0d6;
+    color: #a65b00;
+}
+
+.priority.low {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+/* Due date badges */
+.due-date {
+    font-size: 12px;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #e3edff;
+    color: #3157c8;
+}
+
+/* Overdue tasks */
+.due-date.overdue {
+    background: #ffe1e1;
+    color: #c62828;
+}
+
+/* Delete button */
 .delete-btn {
     background: #dc3545;
 }
 
+.delete-btn:hover {
+    background: #b02a37;
+}
+
+/* Mobile responsive */
 @media (max-width: 600px) {
+
+    body {
+        padding: 18px;
+    }
+
     .summary {
         flex-direction: column;
     }
 
     .task-input {
         flex-direction: column;
+    }
+
+    .task-input input,
+    .task-input select,
+    .task-input button {
+        width: 100%;
+    }
+
+    #taskList li {
+        flex-wrap: wrap;
+    }
+
+    .task-info {
+        flex-basis: 100%;
     }
 }

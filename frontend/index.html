@@ -16,16 +16,34 @@
             <p>Organize your work. Achieve your goals.</p>
         </header>
 
+        <!-- Add Task Section -->
         <section class="task-input">
+
             <input
                 type="text"
                 id="taskInput"
                 placeholder="Enter your task..."
             >
+
+            <select id="priorityInput">
+                <option value="Medium">Medium Priority</option>
+                <option value="High">High Priority</option>
+                <option value="Low">Low Priority</option>
+            </select>
+
+            <input
+                type="date"
+                id="dueDateInput"
+                aria-label="Select task due date"
+            >
+
             <button onclick="addTask()">Add Task</button>
+
         </section>
 
+        <!-- Task Summary -->
         <section class="summary">
+
             <div class="card">
                 <h3 id="totalTasks">0</h3>
                 <p>Total Tasks</p>
@@ -40,8 +58,10 @@
                 <h3 id="completedTasks">0</h3>
                 <p>Completed</p>
             </div>
+
         </section>
 
+        <!-- Task List -->
         <section>
             <h2>My Tasks</h2>
             <ul id="taskList"></ul>
@@ -50,5 +70,6 @@
     </div>
 
     <script src="script.js"></script>
+
 </body>
 </html>
