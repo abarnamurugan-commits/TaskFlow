@@ -13,10 +13,21 @@ def get_connection():
     return connection
 
 
-# Create and update tasks table
+# Create and update database tables
 def create_table():
     connection = get_connection()
 
+    # Users table
+    connection.execute("""
+        CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            username TEXT NOT NULL,
+            email TEXT NOT NULL UNIQUE,
+            password_hash TEXT NOT NULL
+        )
+    """)
+
+    # Tasks table
     connection.execute("""
         CREATE TABLE IF NOT EXISTS tasks (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -27,7 +38,7 @@ def create_table():
         )
     """)
 
-    # Check existing database columns
+    # Check existing task columns
     columns = connection.execute(
         "PRAGMA table_info(tasks)"
     ).fetchall()
@@ -46,6 +57,13 @@ def create_table():
         connection.execute("""
             ALTER TABLE tasks
             ADD COLUMN due_date TEXT
+        """)
+
+    # Add nullable user_id for task ownership
+    if "user_id" not in column_names:
+        connection.execute("""
+            ALTER TABLE tasks
+            ADD COLUMN user_id INTEGER REFERENCES users(id)
         """)
 
     connection.commit()

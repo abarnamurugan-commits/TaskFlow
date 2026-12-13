@@ -8,12 +8,106 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- Authentication Section -->
+<section id="authSection" class="auth-section">
+
+    <div class="auth-card">
+
+        <h1>TaskFlow</h1>
+        <p>Organize your work. Achieve your goals.</p>
+        
+
+        <div id="loginForm">
+
+            <h2>Welcome Back</h2>
+
+            <input
+                type="email"
+                id="loginEmail"
+                placeholder="Email address"
+                required
+            >
+
+            <input
+                type="password"
+                id="loginPassword"
+                placeholder="Password"
+                required
+            >
+
+            <button type="button" onclick="loginUser()">
+                Login
+            </button>
+
+            <p>
+                Don't have an account?
+                <button type="button" onclick="showRegister()">
+                    Register
+                </button>
+            </p>
+
+        </div>
+
+        <div id="registerForm" hidden>
+
+            <h2>Create Account</h2>
+
+            <input
+                type="text"
+                id="registerUsername"
+                placeholder="Username"
+                required
+            >
+
+            <input
+                type="email"
+                id="registerEmail"
+                placeholder="Email address"
+                required
+            >
+
+            <input
+                type="password"
+                id="registerPassword"
+                placeholder="Password (minimum 8 characters)"
+                required
+            >
+
+            <button type="button" onclick="registerUser()">
+                Create Account
+            </button>
+
+            <p>
+                Already have an account?
+                <button type="button" onclick="showLogin()">
+                    Login
+                </button>
+            </p>
+
+        </div>
+
+        <p id="authMessage" role="status"></p>
+
+    </div>
+
+</section>
 
     <div class="container">
 
      <header>
     <h1>TaskFlow</h1>
     <p>Organize your work. Achieve your goals.</p>
+    <div class="user-controls">
+    <span id="welcomeUser"></span>
+
+    <button
+        type="button"
+        id="logoutButton"
+        onclick="logoutUser()"
+    >
+        Logout
+    </button>
+</div>
 
        <button
            type="button"

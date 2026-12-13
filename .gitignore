@@ -1,12 +1,27 @@
+
+# Python virtual environments
 backend/.venv/
 .venv/
 
-Python cache
-pycache/
-*.pyc
-Local database
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local databases
 backend/*.db
-Environment variables
+
+# Environment variables and secrets
 .env
-Editor settings
+.env.*
+!.env.example
+
+# Editor settings
 .vscode/
+
+# Test and coverage files
+.pytest_cache/
+.coverage
+htmlcov/
+# Temporary development files
+backend/check_database.py
+backend/main_pre_auth.py.py

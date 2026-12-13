@@ -766,3 +766,127 @@ body.dark-theme #taskList li {
 body.dark-theme .completed {
     color: #D9C6B5;
 }
+
+/* V9.0 - Authentication Interface */
+
+.auth-section {
+    min-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 35px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(89, 55, 35, 0.08);
+}
+
+.auth-card h1 {
+    color: var(--chocolate);
+    font-size: 32px;
+    margin-bottom: 5px;
+}
+
+.auth-card > p {
+    color: var(--text-muted);
+    margin-bottom: 25px;
+}
+
+.auth-card h2 {
+    color: var(--text-main);
+    margin-bottom: 20px;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 14px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--text-main);
+    font-size: 14px;
+}
+
+.auth-card input:focus {
+    outline: 2px solid var(--caramel);
+    border-color: var(--caramel);
+}
+
+.auth-card button {
+    margin-bottom: 12px;
+}
+
+.auth-card #loginForm > button,
+.auth-card #registerForm > button {
+    width: 100%;
+}
+
+.auth-card #loginForm p,
+.auth-card #registerForm p {
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 12px;
+}
+
+.auth-card #loginForm p button,
+.auth-card #registerForm p button {
+    background: transparent;
+    color: var(--chocolate);
+    padding: 4px;
+    text-decoration: underline;
+}
+
+.auth-card #authMessage {
+    color: var(--accent);
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+/* Authentication dark theme */
+
+body.dark-theme .auth-card {
+    background: #30221C;
+    border-color: #514034;
+}
+
+body.dark-theme .auth-card h1 {
+    color: #D9A56C;
+}
+
+body.dark-theme .auth-card h2 {
+    color: #F2E5D5;
+}
+
+body.dark-theme .auth-card #loginForm p,
+body.dark-theme .auth-card #registerForm p {
+    color: #D0BDAA;
+}
+
+body.dark-theme .auth-card #loginForm p button,
+body.dark-theme .auth-card #registerForm p button {
+    color: #D9A56C;
+}
+
+/* Authentication responsive layout */
+
+@media (max-width: 480px) {
+    .auth-section {
+        padding: 15px 0;
+        min-height: 80vh;
+    }
+
+    .auth-card {
+        padding: 25px 20px;
+    }
+}
+/* Keep hidden sections completely hidden */
+[hidden] {
+    display: none !important;
+}

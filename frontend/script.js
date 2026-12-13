@@ -1,14 +1,171 @@
 
 const API_URL = "http://127.0.0.1:8000";
 
+// Authentication state
+let authToken = localStorage.getItem("taskFlowToken");
+let currentUser = JSON.parse(
+    localStorage.getItem("taskFlowUser") || "null"
+);
+
 // Store all tasks retrieved from the backend
 let allTasks = [];
 
+// Add authentication headers to API requests
+function getAuthHeaders(includeContentType = false) {
 
+    const headers = {};
+
+    if (authToken) {
+        headers["Authorization"] = `Bearer ${authToken}`;
+    }
+
+    if (includeContentType) {
+        headers["Content-Type"] = "application/json";
+    }
+
+    return headers;
+}
+
+// Switch to the login form
+function showLogin() {
+    document.getElementById("loginForm").hidden = false;
+    document.getElementById("registerForm").hidden = true;
+    document.getElementById("authMessage").textContent = "";
+}
+
+// Switch to the registration form
+function showRegister() {
+    document.getElementById("loginForm").hidden = true;
+    document.getElementById("registerForm").hidden = false;
+    document.getElementById("authMessage").textContent = "";
+}
+
+// Register a new user
+async function registerUser() {
+
+    const username = document.getElementById("registerUsername").value.trim();
+    const email = document.getElementById("registerEmail").value.trim();
+    const password = document.getElementById("registerPassword").value;
+
+    const message = document.getElementById("authMessage");
+
+    if (!username || !email || !password) {
+        message.textContent = "Please fill in all fields.";
+        return;
+    }
+
+    if (password.length < 8) {
+        message.textContent = "Password must contain at least 8 characters.";
+        return;
+    }
+
+    try {
+        const response = await fetch(`${API_URL}/register`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ username, email, password })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Registration failed.");
+        }
+
+        message.textContent = "Account created! Please log in.";
+        document.getElementById("loginEmail").value = email;
+        document.getElementById("registerPassword").value = "";
+
+        showLogin();
+        message.textContent = "Account created successfully. Please log in.";
+
+    } catch (error) {
+        message.textContent = error.message;
+    }
+}
+
+// Log in an existing user
+async function loginUser() {
+
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    const message = document.getElementById("authMessage");
+
+    if (!email || !password) {
+        message.textContent = "Please enter your email and password.";
+        return;
+    }
+
+    try {
+        const response = await fetch(`${API_URL}/login`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ email, password })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Login failed.");
+        }
+
+        authToken = data.access_token;
+        currentUser = data.user;
+
+        document.getElementById("welcomeUser").textContent =
+    `Welcome, ${currentUser.username}!`;
+
+        localStorage.setItem("taskFlowToken", authToken);
+        localStorage.setItem("taskFlowUser", JSON.stringify(currentUser));
+
+        document.getElementById("authSection").hidden = true;
+        document.querySelector(".container").hidden = false;
+
+        document.getElementById("loginPassword").value = "";
+
+        await loadTasks();
+
+    } catch (error) {
+        message.textContent = error.message;
+    }
+}
+// Log out the current user
+function logoutUser() {
+
+    // Clear authentication data
+    authToken = null;
+    currentUser = null;
+    allTasks = [];
+
+    localStorage.removeItem("taskFlowToken");
+    localStorage.removeItem("taskFlowUser");
+
+    // Clear task list
+    document.getElementById("taskList").innerHTML = "";
+
+    // Hide dashboard and show login screen
+    document.querySelector(".container").hidden = true;
+    document.getElementById("authSection").hidden = false;
+
+    // Reset login form
+    document.getElementById("loginPassword").value = "";
+    document.getElementById("authMessage").textContent =
+        "You have been logged out successfully.";
+
+    showLogin();
+}
 // Load tasks from SQLite through FastAPI
 async function loadTasks() {
     try {
-        const response = await fetch(`${API_URL}/tasks`);
+        const response = await fetch(`${API_URL}/tasks`, {
+    method: "GET",
+    headers: getAuthHeaders()
+});
 
         if (!response.ok) {
             throw new Error("Failed to load tasks");
@@ -44,9 +201,7 @@ async function addTask() {
     try {
         const response = await fetch(`${API_URL}/tasks`, {
             method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
+            headers: getAuthHeaders(true),
             body: JSON.stringify({
                 title: taskName,
                 completed: false,
@@ -78,9 +233,7 @@ async function toggleTask(id, title, completed, priority, dueDate) {
     try {
         const response = await fetch(`${API_URL}/tasks/${id}`, {
             method: "PUT",
-            headers: {
-                "Content-Type": "application/json"
-            },
+           headers: getAuthHeaders(true),
             body: JSON.stringify({
                 title: title,
                 completed: !completed,
@@ -107,8 +260,9 @@ async function deleteTask(id) {
 
     try {
         const response = await fetch(`${API_URL}/tasks/${id}`, {
-            method: "DELETE"
-        });
+    method: "DELETE",
+    headers: getAuthHeaders()
+});
 
         if (!response.ok) {
             throw new Error("Could not delete task");
@@ -170,9 +324,7 @@ async function saveTaskEdit() {
 
         const response = await fetch(`${API_URL}/tasks/${id}`, {
             method: "PUT",
-            headers: {
-                "Content-Type": "application/json"
-            },
+            headers: getAuthHeaders(true),
             body: JSON.stringify({
                 title: title,
                 completed: originalTask.completed,
@@ -493,8 +645,32 @@ updateProgress();
 updateUpcomingDeadlines();
 }
 
-// Initial load
-loadTasks();
+// Initialize TaskFlow based on saved authentication
+async function initializeApp() {
+
+    const authSection = document.getElementById("authSection");
+    const dashboard = document.querySelector(".container");
+
+    if (authToken && currentUser) {
+
+        authSection.hidden = true;
+        dashboard.hidden = false;
+        document.getElementById("welcomeUser").textContent =
+    `Welcome, ${currentUser.username}!`;
+
+        await loadTasks();
+
+    } else {
+
+        authSection.hidden = false;
+        dashboard.hidden = true;
+
+        showLogin();
+    }
+}
+
+// Start the application
+initializeApp();
 
 
 // V8.0 - Dark/Light Theme Toggle
